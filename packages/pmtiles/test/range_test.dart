@@ -64,7 +64,10 @@ void main() {
       ];
 
       // Try all Permutations of the ranges
-      for (final ranges in Permutations(ranges.length, ranges).call()) {
+      for (final ranges in Permutations<IntRange>(
+        take: ranges.length,
+        items: ranges,
+      ).call()) {
         expect(
           IntRange.unionAll(ranges),
           equals([const IntRange(0, 20), const IntRange(25, 30)]),
